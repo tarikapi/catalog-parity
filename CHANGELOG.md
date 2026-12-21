@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — fallback locales
+
+- Add opt-in `--allow-missing` for sparse locale catalogs that fall back to a source language.
+- Retain strict default behavior and continue validating all present values.
+- Document a reproducible independent catalog evaluation with its limitations.
+- Prepare manual, tokenless PyPI release workflow and package metadata.
+
 ## 0.1.0 — initial version
 
 - Compare nested JSON locale catalogs and arrays by key/index.

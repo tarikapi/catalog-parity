@@ -59,6 +59,7 @@ input errors instead of comparison findings.
 - `--style printf`: simple C/Python-style formats, e.g. `%s`, `%2$d`,
   `%(name)s`. Literal `%%` is ignored. Named/positioned tokens may be reordered.
 - `--style none`: disable placeholder comparison.
+- `--allow-missing`: permit absent object keys for locales with a documented source-language fallback. Array lengths, target-only keys and present values are still checked. Strict mode remains the default.
 - `--allow-extra`: permit target-only keys.
 - `--allow-empty`: permit blank translations (placeholder checks still apply).
 - `--format json`: structured output suitable for CI and tooling.
@@ -88,7 +89,7 @@ missing input. Text output is human-readable; `--format json` includes
 
 ## Scope and limitations
 
-This initial release checks catalog consistency, not the linguistic accuracy of
+Catalog Parity checks catalog consistency, not the linguistic accuracy of
 translations. It does not support full ICU MessageFormat/plurals, HTML tag
 balance, format-string escaping rules beyond the simple documented patterns,
 dynamic printf widths, framework-specific plural suffixes, or comparing
@@ -97,6 +98,8 @@ reduce false positives. Do not use it as a security boundary. JSON values are
 not printed in comparison findings, although paths and placeholder identifiers
 may appear. Run on trusted local catalogs; very large/deep files are not the
 primary use case.
+
+See the [independent catalog evaluation](docs/real-world.md) for example results and why a fallback locale may intentionally omit keys. The evaluated project has not adopted or endorsed this tool.
 
 ## Development
 
