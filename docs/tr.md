@@ -5,6 +5,15 @@ standart kütüphanesiyle çalışan açık kaynak komut satırı aracı.
 
 ## Kullanım
 
+[Tarayıcıda ücretsiz deneyin](https://tarikapi.github.io/catalog-parity/) veya PyPI üzerinden Python 3.10+ ile kurun:
+
+```sh
+pip install catalog-parity
+catalog-parity locales/en.json locales/tr.json
+```
+
+Tarayıcı demosu tek dosya çiftini yerel olarak denetler; çoklu dosyalar ve otomasyon için Python CLI önerilir.
+
 Python 3.10 veya üzeriyle, proje dizininde:
 
 ```sh
