@@ -34,6 +34,24 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(compare_catalogs({"x": "hi"}, {"x": " \n"})[0].code, "EMPTY_TRANSLATION")
         self.assertEqual(compare_catalogs({"x": "hi"}, {"x": ""}, allow_empty=True), [])
 
+    def test_allow_missing_nested_fallback(self):
+        reference = {"a": {"x": "Hi {name}", "y": "Bye"}, "b": "Other"}
+        target = {"a": {"x": "Merhaba {name}"}}
+        self.assertEqual(compare_catalogs(reference, target, allow_missing=True), [])
+        self.assertEqual([f.path for f in compare_catalogs(reference, target)], ["/a/y", "/b"])
+
+    def test_allow_missing_still_validates_present_values(self):
+        reference = {"x": "{name}", "y": 1, "z": ["one", "two"], "skip": "Optional"}
+        target = {"x": "Hi", "y": False, "z": ["one"], "extra": "Unexpected"}
+        self.assertEqual(
+            [(f.code, f.path) for f in compare_catalogs(reference, target, allow_missing=True)],
+            [("EXTRA_KEY", "/extra"), ("PLACEHOLDER_MISMATCH", "/x"),
+             ("TYPE_MISMATCH", "/y"), ("ARRAY_LENGTH", "/z")],
+        )
+
+    def test_allow_missing_empty_overlay(self):
+        self.assertEqual(compare_catalogs({"a": {"b": "text"}}, {}, allow_missing=True), [])
+
     def test_allow_extra(self):
         self.assertEqual(compare_catalogs({}, {"extra": "hello"}, allow_extra=True), [])
 

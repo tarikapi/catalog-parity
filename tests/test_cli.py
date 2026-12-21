@@ -47,6 +47,18 @@ class CLITests(unittest.TestCase):
         self.assertEqual(status, 2)
         self.assertIn("No target catalogs", err)
 
+    def test_allow_missing_opt_in(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            source, target = directory / "source.json", directory / "target.json"
+            source.write_text('{"a":"Hi","b":"Bye"}', encoding="utf-8")
+            target.write_text('{"a":"Merhaba"}', encoding="utf-8")
+            arguments = [str(source), str(target), "--format", "json"]
+            strict, output, _ = self.run_cli(arguments)
+            self.assertEqual((strict, json.loads(output)["finding_count"]), (1, 1))
+            fallback, output, _ = self.run_cli(arguments + ["--allow-missing"])
+            self.assertEqual((fallback, json.loads(output)["finding_count"]), (0, 0))
+
     def test_invalid_target_json(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "invalid.json"
