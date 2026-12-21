@@ -108,13 +108,16 @@ def compare_catalogs(
     target: dict[str, Any],
     *,
     style: Style = "auto",
+    allow_missing: bool = False,
     allow_extra: bool = False,
     allow_empty: bool = False,
 ) -> list[Finding]:
     """Compare nested structures without mutating either input.
 
     Paths are RFC 6901 JSON Pointers, so dots, slashes, and tildes in keys
-    remain unambiguous. Arrays are compared by index.
+    remain unambiguous. Arrays are compared by index. With allow_missing,
+    absent object keys are skipped for fallback locales; present values and
+    array lengths are still checked.
     """
     if style not in STYLES:
         raise ValueError(f"Unknown placeholder style: {style}")
@@ -128,8 +131,9 @@ def compare_catalogs(
             add("TYPE_MISMATCH", path, f"Expected {_kind(left)}, got {_kind(right)}")
             return
         if isinstance(left, dict):
-            for key in sorted(left.keys() - right.keys()):
-                add("MISSING_KEY", path + (key,), "Key is missing in target")
+            if not allow_missing:
+                for key in sorted(left.keys() - right.keys()):
+                    add("MISSING_KEY", path + (key,), "Key is missing in target")
             if not allow_extra:
                 for key in sorted(right.keys() - left.keys()):
                     add("EXTRA_KEY", path + (key,), "Key does not exist in reference")

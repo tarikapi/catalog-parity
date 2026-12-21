@@ -18,6 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("reference", type=Path, help="Source-language JSON object")
     parser.add_argument("targets", type=Path, nargs="+", help="Target-language JSON files or directories")
     parser.add_argument("--style", choices=STYLES, default="auto", help="Placeholder syntax (default: auto)")
+    parser.add_argument("--allow-missing", action="store_true", help="Permit absent object keys for fallback locales")
     parser.add_argument("--allow-extra", action="store_true", help="Do not flag target-only keys")
     parser.add_argument("--allow-empty", action="store_true", help="Permit whitespace-only translations")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="Output format")
@@ -55,7 +56,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             target = load_catalog(path)
             findings = compare_catalogs(
-                reference, target, style=args.style, allow_extra=args.allow_extra, allow_empty=args.allow_empty
+                reference, target, style=args.style, allow_missing=args.allow_missing,
+                allow_extra=args.allow_extra, allow_empty=args.allow_empty
             )
         except (CatalogError, RecursionError) as exc:
             errors.append({"file": str(path), "error": str(exc)})
