@@ -1,0 +1,44 @@
+name: Catalog Parity
+description: Check JSON translation catalogs for missing keys, type differences and placeholder problems.
+author: tarikapi
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  reference:
+    description: Reference JSON file, relative to the checked-out repository.
+    required: true
+  targets:
+    description: Target JSON files or directories, one path per line.
+    required: true
+  style:
+    description: Placeholder syntax (auto, brace, double-brace, printf, or none).
+    default: auto
+  allow-missing:
+    description: Permit missing object keys for locales with source-language fallback.
+    default: 'false'
+  allow-extra:
+    description: Permit extra object keys in target catalogs.
+    default: 'false'
+  allow-empty:
+    description: Permit whitespace-only target translations.
+    default: 'false'
+  python-version:
+    description: Python version to set up (3.10 or newer).
+    default: '3.12'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Check localization catalogs
+      shell: bash
+      env:
+        CATALOG_PARITY_REFERENCE: ${{ inputs.reference }}
+        CATALOG_PARITY_TARGETS: ${{ inputs.targets }}
+        CATALOG_PARITY_STYLE: ${{ inputs.style }}
+        CATALOG_PARITY_ALLOW_MISSING: ${{ inputs.allow-missing }}
+        CATALOG_PARITY_ALLOW_EXTRA: ${{ inputs.allow-extra }}
+        CATALOG_PARITY_ALLOW_EMPTY: ${{ inputs.allow-empty }}
+      run: python -X utf8 "$GITHUB_ACTION_PATH/action_runner.py"

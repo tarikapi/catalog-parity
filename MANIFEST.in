@@ -1,4 +1,5 @@
 include CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include action.yml action_runner.py
 recursive-include docs *.md
 recursive-include examples *.json
 recursive-include tests *.py

@@ -85,6 +85,40 @@ Paths are JSON Pointers: `/checkout/items/0` or `/key~1with~1slashes`.
 
 ### Continuous integration
 
+Use the reusable GitHub Action in your workflow after checking out the repository.
+It runs the bundled validator, without installing the Catalog Parity package from PyPI.
+Save the following as `.github/workflows/localization.yml`:
+
+```yaml
+name: Localization
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: tarikapi/catalog-parity@action-v1.0.0
+        with:
+          reference: locales/en.json
+          targets: locales/
+          style: auto
+```
+
+Set `targets` to one file or directory per line; multiple paths are supported
+with a YAML block scalar. The optional `style`, `allow-missing`,
+`allow-extra`, and `allow-empty` inputs mirror the CLI. Boolean inputs
+must be `true` or `false`; Python defaults to 3.12 and can be changed with
+`python-version` (3.10+). Paths are relative to the checkout. The Action
+requires Bash and the Python setup action; use a pinned commit SHA instead of
+a mutable tag for stricter supply-chain control. Avoid running untrusted pull
+request code in privileged workflows.
+
+**CLI-only alternative:**
+
 Add these steps in a workflow after checking out your repository and setting up Python:
 
 ```yaml

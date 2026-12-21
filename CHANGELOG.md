@@ -1,5 +1,11 @@
 # Changelog
 
+## GitHub Action 1.0.0
+
+- Add a reusable composite Action with explicit reference and target inputs.
+- Run the bundled CLI with strict defaults and optional fallback controls.
+- Add adapter regression tests and a GitHub Actions integration test.
+
 ## 0.2.0 — fallback locales
 
 - Add opt-in `--allow-missing` for sparse locale catalogs that fall back to a source language.
