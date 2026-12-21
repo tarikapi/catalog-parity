@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catalog-parity"
+version = "0.1.0"
+description = "Dependency-free structural and placeholder validation for JSON translation catalogs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["localization", "i18n", "json", "lint", "translation", "ci"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+catalog-parity = "catalog_parity.__main__:main"
+
+[tool.setuptools]
+packages = ["catalog_parity"]
