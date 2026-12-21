@@ -1,6 +1,6 @@
 # Catalog Parity
 
-[English](README.md) · [Türkçe](docs/tr.md)
+[English](README.md) · [Türkçe](docs/tr.md) · [Live browser demo](https://tarikapi.github.io/catalog-parity/) · [PyPI](https://pypi.org/project/catalog-parity/)
 
 Catch translation catalog regressions before release. A small, offline,
 dependency-free Python CLI for comparing JSON locale files in apps and sites.
@@ -11,7 +11,18 @@ differences without calling an API or modifying the catalog.
 
 ## Quick start
 
-Requires Python 3.10 or newer. From the repository root:
+Requires Python 3.10 or newer. Install the published package:
+
+```sh
+python -m pip install catalog-parity
+catalog-parity locales/en.json locales/tr.json
+```
+
+Try it without installing Python using the [browser demo](https://tarikapi.github.io/catalog-parity/).
+The browser companion processes one JSON pair locally; the Python CLI is the
+recommended tool for CI, larger files and multiple target catalogs.
+
+From the repository root:
 
 ```sh
 python -m catalog_parity examples/locales/en.json examples/locales
@@ -28,7 +39,7 @@ python -m catalog_parity examples/locales/en.json examples/broken.json
 You will see missing or unexpected placeholders, a blank translation, a type
 mismatch, an array length mismatch, and an extra key.
 
-Optional local installation:
+Optional installation from source:
 
 ```sh
 python -m pip install .
@@ -74,10 +85,11 @@ Paths are JSON Pointers: `/checkout/items/0` or `/key~1with~1slashes`.
 
 ### Continuous integration
 
-Add this step in a workflow **after checking out the repository and setting up
-Python**, if Catalog Parity is installed in your environment:
+Add these steps in a workflow after checking out your repository and setting up Python:
 
 ```yaml
+- name: Install Catalog Parity
+  run: python -m pip install catalog-parity==0.2.0
 - name: Check locale consistency
   run: catalog-parity locales/en.json locales/ --style double-brace
 ```
@@ -105,6 +117,12 @@ See the [independent catalog evaluation](docs/real-world.md) for example results
 
 ```sh
 python -m unittest discover -s tests -v
+```
+
+Run the browser companion regression tests with Node.js and Python from the repository root:
+
+```sh
+node --test tests/demo.test.cjs
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [Security](SECURITY.md), and
