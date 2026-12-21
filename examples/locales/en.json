@@ -1,0 +1,11 @@
+{
+  "account": {
+    "welcome": "Hello, {name}!",
+    "notifications": "{{count}} new notifications",
+    "help": "Contact our support team."
+  },
+  "checkout": {
+    "total": "Total: %s",
+    "items": ["Cart", "Payment"]
+  }
+}

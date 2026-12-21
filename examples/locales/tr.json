@@ -1,0 +1,11 @@
+{
+  "account": {
+    "welcome": "Merhaba, {name}!",
+    "notifications": "{{count}} yeni bildirim",
+    "help": "Destek ekibimizle iletişime geçin."
+  },
+  "checkout": {
+    "total": "Toplam: %s",
+    "items": ["Sepet", "Ödeme"]
+  }
+}
