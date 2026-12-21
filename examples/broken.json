@@ -1,0 +1,12 @@
+{
+  "account": {
+    "welcome": "Merhaba!",
+    "notifications": "{{number}} yeni bildirim",
+    "help": "",
+    "legacy": "Eski"
+  },
+  "checkout": {
+    "total": 42,
+    "items": ["Sepet"]
+  }
+}
