@@ -2,7 +2,8 @@
 
 Proposals, not promises. Prioritize based on actual issue reports.
 
-- [ ] Validate against independent real-world open-source locale catalogs.
+- [x] Perform an initial [independent real-world catalog evaluation](real-world.md).
+- [ ] Expand evaluation to other projects and verify framework-specific findings.
 - [ ] Research framework-specific ICU and plural compatibility; write fixtures
   before expanding syntax.
 - [ ] Add configurable ignored paths and namespace mapping if requested.

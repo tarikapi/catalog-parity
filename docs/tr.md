@@ -22,6 +22,10 @@ dizi uzunluklarını ve basit `{name}`, `{{name}}`, `%s` yer tutucularındaki
 farkları bildirir. Çevirinin dilsel kalitesini değerlendirmez; karmaşık ICU
 MessageFormat yapıları henüz desteklenmez. Veriler bir sunucuya gönderilmez.
 
+Varsayılan kip tüm anahtarları denetler. Eksik çeviriler için kaynak dildeki
+metne dönüş yapan projelerde `--allow-missing` kullanılabilir. Var olan
+anahtarlar, veri tipleri ve yer tutucular yine kontrol edilir.
+
 `--format json` ile makine tarafından okunabilir rapor alınabilir. Çıktı
 kodu 0 başarılı, 1 uyumsuzluk bulunmuş, 2 girdi hatası anlamına gelir.
 
