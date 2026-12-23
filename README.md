@@ -98,7 +98,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - uses: tarikapi/catalog-parity@action-v1.0.0
@@ -113,7 +113,7 @@ with a YAML block scalar. The optional `style`, `allow-missing`,
 `allow-extra`, and `allow-empty` inputs mirror the CLI. Boolean inputs
 must be `true` or `false`; Python defaults to 3.12 and can be changed with
 `python-version` (3.10+). Paths are relative to the checkout. The Action
-requires Bash and the Python setup action; use a pinned commit SHA instead of
+requires Bash and a current Actions runner (version 2.327.1 or newer); use a pinned commit SHA instead of
 a mutable tag for stricter supply-chain control. Avoid running untrusted pull
 request code in privileged workflows.
 
