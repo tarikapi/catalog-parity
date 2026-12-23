@@ -1,6 +1,6 @@
 # Catalog Parity
 
-[English](README.md) · [Türkçe](docs/tr.md) · [Live browser demo](https://tarikapi.github.io/catalog-parity/) · [PyPI](https://pypi.org/project/catalog-parity/)
+[English](README.md) · [Türkçe](docs/tr.md) · [Live browser demo](https://tarikapi.github.io/catalog-parity/) · [PyPI](https://pypi.org/project/catalog-parity/) · [GitHub Marketplace](https://github.com/marketplace/actions/catalog-parity)
 
 Catch translation catalog regressions before release. A small, offline,
 dependency-free Python CLI for comparing JSON locale files in apps and sites.
@@ -47,6 +47,22 @@ catalog-parity locales/en.json locales/ --style double-brace
 ```
 
 No runtime dependencies, credentials, or network access are needed.
+
+## Try it with your own catalogs
+
+If you do not have locale files yet, save these two small examples as `en.json` and `tr.json` in the same folder:
+
+```json
+{"welcome": "Hello {name}", "save": "Save"}
+```
+
+```json
+{"welcome": "Merhaba", "save": ""}
+```
+
+Run `catalog-parity en.json tr.json --style brace`. You should get a placeholder mismatch and an empty translation (exit code 1). Change the Turkish values to `"Merhaba {name}"` and `"Kaydet"` and rerun: the check should pass (exit code 0).
+
+If the console command is not on your PATH, use `python -m catalog_parity` with the same arguments. For existing applications, use your actual reference and target JSON files; review the findings before adding a CI gate.
 
 ## What it checks
 
@@ -147,7 +163,15 @@ primary use case.
 
 See the [independent catalog evaluation](docs/real-world.md) for example results and why a fallback locale may intentionally omit keys. The evaluated project has not adopted or endorsed this tool.
 
+## Feedback and contributions
+
+Trying Catalog Parity in a real project? We'd like to know what worked and what did not. Please [open an issue](https://github.com/tarikapi/catalog-parity/issues/new/choose) with the tool version, operating system, placeholder style, a minimal anonymized pair of JSON files (if relevant), the command and the result. Never include private translation content or secrets. If you have a public example integration that you consent to share, link to it; no endorsement or adoption is assumed.
+
 ## Development
+
+- [Main CI](https://github.com/tarikapi/catalog-parity/actions/workflows/ci.yml): Linux and Windows, Python 3.10 and 3.13, browser companion, composite action and installed package smoke checks.
+- [macOS compatibility](https://github.com/tarikapi/catalog-parity/actions/workflows/macos.yml): Intel and Apple Silicon, scheduled weekly and runnable manually. On 2026-12-23, the previous hosted macOS jobs [were not acquired by a runner](https://github.com/tarikapi/catalog-parity/actions/runs/51326462302); macOS compatibility remains unverified until a test run completes. These checks are tracked separately rather than treating cancelled jobs as passes.
+
 
 ```sh
 python -m unittest discover -s tests -v
